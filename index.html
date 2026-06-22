@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sedekah Subuh Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Chart.js CDN untuk grafik interaktif -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Overlay (Mobile) -->
+        <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleMobileSidebar()"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="app-sidebar">
+            <div class="sidebar-header">
+                <h2>Sedekah Subuh</h2>
+                <button class="sidebar-close" id="sidebar-close" onclick="toggleMobileSidebar()" aria-label="Tutup Menu">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-target="dashboard">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    Dashboard
+                </button>
+                <button class="nav-item" data-target="donatur">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    Data Donatur
+                </button>
+                <button class="nav-item" data-target="transaksi">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                    Transaksi Masuk
+                </button>
+                <button class="nav-item" data-target="sedekah">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 8 12 12 14 14"></polyline></svg>
+                    Sedekah Harian
+                </button>
+                <button class="nav-item" onclick="openModal('modal-config')">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    Pengaturan API
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <button class="mobile-toggle-btn" id="mobile-toggle-btn" onclick="toggleMobileSidebar()" aria-label="Menu Utama">
+                        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                    </button>
+                    <h1 id="page-title">Dashboard</h1>
+                </div>
+                <div class="user-profile">
+                    <span>Admin</span>
+                    <div class="avatar">A</div>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                <!-- Dashboard Section -->
+                <section id="dashboard" class="page-section active">
+                    <div id="saldo-alert-container"></div>
+                    <div class="dashboard-cards">
+                        <div class="card stat-card glass">
+                            <h3>Total Pemasukan</h3>
+                            <p id="stat-pemasukan" class="stat-value text-green">Rp 0</p>
+                        </div>
+                        <div class="card stat-card glass">
+                            <h3>Total Pengeluaran</h3>
+                            <p id="stat-pengeluaran" class="stat-value text-red">Rp 0</p>
+                        </div>
+                        <div class="card stat-card glass">
+                            <h3>Saldo Saat Ini</h3>
+                            <p id="stat-saldo" class="stat-value text-blue">Rp 0</p>
+                        </div>
+                        <div class="card stat-card glass">
+                            <h3>Total Donatur</h3>
+                            <p id="stat-donatur" class="stat-value">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card glass mt-4">
+                        <div class="card-header">
+                            <h2>Tren Arus Kas (Pemasukan vs Pengeluaran)</h2>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="cashflowChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card glass mt-4">
+                        <div class="card-header">
+                            <h2>Ringkasan Saldo Donatur</h2>
+                            <button class="btn btn-primary" onclick="loadDashboard()">Refresh Data</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID Donatur</th>
+                                        <th>Nama</th>
+                                        <th>Total Masuk</th>
+                                        <th>Total Pakai</th>
+                                        <th>Saldo</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dashboard-table-body">
+                                    <tr><td colspan="5" class="text-center">Memuat data...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Donatur Section -->
+                <section id="donatur" class="page-section">
+                    <div class="card glass">
+                        <div class="card-header">
+                            <h2>Kelola Donatur</h2>
+                            <button class="btn btn-primary" onclick="openAddDonaturModal()">+ Tambah Donatur</button>
+                        </div>
+                        <div class="table-header-controls" style="padding: 0 24px; margin-bottom: 20px;">
+                            <input type="search" id="donatur-search" placeholder="Cari Nama Donatur..." oninput="filterDonatur()">
+                            <select id="donatur-filter-status" onchange="filterDonatur()">
+                                <option value="">Semua Status</option>
+                                <option value="Tetap">Tetap</option>
+                                <option value="Sementara">Sementara</option>
+                            </select>
+                            <button class="btn btn-export" onclick="exportDonaturToCSV()">Ekspor CSV</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nama</th>
+                                        <th>No HP</th>
+                                        <th>Status</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="donatur-table-body">
+                                    <tr><td colspan="5" class="text-center">Memuat data...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="pagination-container" id="donatur-pagination">
+                            <!-- Pagination akan diisi oleh JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Transaksi Masuk Section -->
+                <section id="transaksi" class="page-section">
+                    <div class="card glass">
+                        <div class="card-header">
+                             <h2>Transaksi Masuk</h2>
+                             <button class="btn btn-primary" onclick="openAddTransaksiModal()">+ Transaksi Masuk</button>
+                        </div>
+                        <div class="table-header-controls" style="padding: 0 24px; margin-bottom: 20px;">
+                            <input type="search" id="transaksi-search" placeholder="Cari ID Donatur / Nominal..." oninput="filterTransaksi()">
+                            <input type="date" id="transaksi-filter-start" onchange="filterTransaksi()">
+                            <span style="color:var(--text-muted); font-size: 0.9rem;">s/d</span>
+                            <input type="date" id="transaksi-filter-end" onchange="filterTransaksi()">
+                            <button class="btn btn-export" onclick="exportTransaksiToCSV()">Ekspor CSV</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID Transaksi</th>
+                                        <th>Tanggal</th>
+                                        <th>ID Donatur</th>
+                                        <th>Nominal</th>
+                                        <th>Metode</th>
+                                        <th>Keterangan</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="transaksi-table-body">
+                                    <tr><td colspan="7" class="text-center">Memuat data...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="pagination-container" id="transaksi-pagination">
+                            <!-- Pagination akan diisi oleh JS -->
+                        </div>
+                    </div>
+                </section>
+ 
+                <!-- Sedekah Harian Section -->
+                <section id="sedekah" class="page-section">
+                    <div class="card glass">
+                        <div class="card-header">
+                            <h2>Sedekah Harian</h2>
+                            <button class="btn btn-primary" onclick="openAddSedekahModal()">+ Catat Pengeluaran</button>
+                        </div>
+                        <div class="table-header-controls" style="padding: 0 24px; margin-bottom: 20px;">
+                            <input type="search" id="sedekah-search" placeholder="Cari ID Donatur / Keterangan..." oninput="filterSedekah()">
+                            <input type="date" id="sedekah-filter-start" onchange="filterSedekah()">
+                            <span style="color:var(--text-muted); font-size: 0.9rem;">s/d</span>
+                            <input type="date" id="sedekah-filter-end" onchange="filterSedekah()">
+                            <button class="btn btn-export" onclick="exportSedekahToCSV()">Ekspor CSV</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID Sedekah</th>
+                                        <th>Tanggal</th>
+                                        <th>ID Donatur</th>
+                                        <th>Nominal</th>
+                                        <th>Keterangan</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sedekah-table-body">
+                                    <tr><td colspan="6" class="text-center">Memuat data...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="pagination-container" id="sedekah-pagination">
+                            <!-- Pagination akan diisi oleh JS -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Modal Donatur -->
+    <div id="modal-donatur" class="modal">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h3 id="modal-donatur-title">Tambah Donatur</h3>
+                <button class="close-btn" onclick="closeModal('modal-donatur')">&times;</button>
+            </div>
+            <form id="form-donatur" onsubmit="handleFormSubmit(event, 'Donatur')">
+                <input type="hidden" name="is_edit" id="donatur-is-edit" value="false">
+                <div class="form-group" id="donatur-id-group" style="display: none;">
+                    <label>ID Donatur</label>
+                    <input type="text" name="id_donatur" id="input_id_donatur" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Nama</label>
+                    <input type="text" name="nama" id="donatur-nama" required>
+                </div>
+                <div class="form-group">
+                    <label>No HP</label>
+                    <input type="text" name="no_hp" id="donatur-nohp">
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select name="status" id="donatur-status">
+                        <option value="Tetap">Tetap</option>
+                        <option value="Sementara">Sementara</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('modal-donatur')">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+ 
+    <!-- Modal Transaksi -->
+    <div id="modal-transaksi" class="modal">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h3 id="modal-transaksi-title">Tambah Transaksi</h3>
+                <button class="close-btn" onclick="closeModal('modal-transaksi')">&times;</button>
+            </div>
+            <form id="form-transaksi" onsubmit="handleFormSubmit(event, 'Transaksi Masuk')">
+                <input type="hidden" name="is_edit" id="transaksi-is-edit" value="false">
+                <div class="form-group" id="transaksi-id-group" style="display: none;">
+                    <label>ID Transaksi</label>
+                    <input type="text" name="id_transaksi" id="input_id_transaksi" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Tanggal</label>
+                    <input type="date" name="tanggal" id="transaksi-tanggal" required>
+                </div>
+                <div class="form-group">
+                    <label>ID Donatur</label>
+                    <select name="id_donatur" id="transaksi-id-donatur" required>
+                        <option value="">Pilih Donatur</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Nominal (Rp - Angka Murni)</label>
+                    <input type="number" name="nominal" id="transaksi-nominal" placeholder="Contoh: 100000" required>
+                </div>
+                <div class="form-group">
+                    <label>Keterangan</label>
+                    <input type="text" name="keterangan" id="transaksi-keterangan">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('modal-transaksi')">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+ 
+    <!-- Modal Sedekah -->
+    <div id="modal-sedekah" class="modal">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h3 id="modal-sedekah-title">Tambah Sedekah</h3>
+                <button class="close-btn" onclick="closeModal('modal-sedekah')">&times;</button>
+            </div>
+            <form id="form-sedekah" onsubmit="handleFormSubmit(event, 'Sedekah Harian')">
+                <input type="hidden" name="is_edit" id="sedekah-is-edit" value="false">
+                <div class="form-group" id="sedekah-id-group" style="display: none;">
+                    <label>ID Sedekah</label>
+                    <input type="text" name="id_sedekah" id="input_id_sedekah" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Tanggal</label>
+                    <input type="date" name="tanggal" id="sedekah-tanggal" required>
+                </div>
+                <div class="form-group">
+                    <label>ID Donatur</label>
+                    <select name="id_donatur" id="sedekah-id-donatur" required>
+                        <option value="">Pilih Donatur</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Keterangan (Metode)</label>
+                    <select name="keterangan" id="sedekah-keterangan" required>
+                        <option value="Cash">Cash</option>
+                        <option value="Transfer">Transfer</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('modal-sedekah')">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+ 
+    <!-- Modal Konfirmasi Hapus -->
+    <div id="modal-confirm-delete" class="modal">
+        <div class="modal-content glass" style="max-width: 420px; border-radius: 12px; border: 1px solid rgba(239, 68, 68, 0.3);">
+            <div class="modal-header" style="border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 12px;">
+                <h3 style="color: #ef4444; display: flex; align-items: center; gap: 8px;">
+                    ⚠️ Konfirmasi Hapus
+                </h3>
+                <button class="close-btn" onclick="closeModal('modal-confirm-delete')">&times;</button>
+            </div>
+            <div style="margin-top: 16px;">
+                <p style="font-size: 0.95rem; color: var(--text-primary);">Apakah Anda yakin ingin menghapus data ini secara permanen?</p>
+                <div id="delete-details-box" style="margin-top: 12px; padding: 12px; background: rgba(0,0,0,0.2); border-radius: 6px; border-left: 3px solid #ef4444; font-size: 0.9rem;">
+                    <strong>Tabel:</strong> <span id="delete-entity-name"></span><br>
+                    <strong>ID:</strong> <span id="delete-record-id"></span>
+                </div>
+            </div>
+            <div class="modal-actions" style="margin-top: 20px;">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('modal-confirm-delete')">Batal</button>
+                <button type="button" class="btn btn-danger" id="confirm-delete-action-btn" style="background:#ef4444; color:#fff;">Ya, Hapus</button>
+            </div>
+        </div>
+    </div>
+ 
+    <!-- API Config Modal (Runs on first load if URL is empty) -->
+    <div id="modal-config" class="modal">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h3>Setup Google Sheets API</h3>
+                <button class="close-btn" onclick="closeModal('modal-config')">&times;</button>
+            </div>
+            <div class="form-group mt-4">
+                <p class="text-muted" style="margin-bottom:15px; font-size:14px;">Masukkan URL Web App dari Google Apps Script dan URL Google Spreadsheet Anda secara lengkap.</p>
+                
+                <label>API Web App URL:</label>
+                <input type="text" id="config-api-url" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%; padding:10px; border-radius:6px; border:1px solid #444; background:rgba(255,255,255,0.05); color:#fff; margin-bottom: 12px;">
+                
+                <label>Google Spreadsheet URL:</label>
+                <input type="text" id="config-spreadsheet-url" placeholder="https://docs.google.com/spreadsheets/d/.../edit" style="width:100%; padding:10px; border-radius:6px; border:1px solid #444; background:rgba(255,255,255,0.05); color:#fff;">
+            </div>
+            <div class="modal-actions mt-4">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('modal-config')">Batal</button>
+                <button type="button" class="btn btn-primary" onclick="saveConfig()">Simpan & Mulai</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Penampung Notifikasi Toast -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
